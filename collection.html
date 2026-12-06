@@ -1,148 +1,242 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Collection | JC Motor Club</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection | The JC Motor Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101820;
+  --navy2:#192630;
+  --cream:#eee9df;
+  --gold:#b69a65;
+  --muted:#aaa69d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:Montserrat,sans-serif}
+a{color:inherit;text-decoration:none}
+
+nav{
+  min-height:85px;padding:18px 7%;display:flex;
+  align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(182,154,101,.3);
+  background:#101820;position:sticky;top:0;z-index:20
+}
+.brand{font:600 25px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold)}
+.brand small{display:block;font:8px Montserrat,sans-serif;letter-spacing:4px;color:var(--cream)}
+.nav-links{display:flex;gap:30px}
+.nav-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d0ccc3}
+.nav-links a:hover,.nav-links .active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 12px;font-size:20px}
+
+.hero{
+  min-height:440px;padding:90px 20px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:linear-gradient(#10182088,#101820ed),
+  url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=2000&q=85") center/cover
+}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:5px;text-transform:uppercase}
+.hero h1{font:400 clamp(55px,9vw,105px) 'Cormorant Garamond',serif;letter-spacing:7px;margin-top:20px}
+.hero p{max-width:570px;margin-top:22px;font-size:12px;line-height:2;color:#dedbd3}
+.gold-line{width:65px;height:1px;background:var(--gold);margin:25px auto}
+
+.intro{text-align:center;padding:80px 20px 55px}
+.intro h2{font:400 clamp(34px,5vw,53px) 'Cormorant Garamond',serif;margin:17px 0}
+.intro p{max-width:650px;margin:auto;color:var(--muted);font-size:11px;line-height:2.1}
+
+.collection-section{max-width:1250px;margin:auto;padding:25px 35px 100px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.card{background:var(--navy2);border:1px solid #b69a652e;overflow:hidden;transition:.4s}
+.card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.image-wrap{height:255px;overflow:hidden;background:#26343c}
+.image-wrap img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s}
+.card:hover img{transform:scale(1.05)}
+.content{padding:27px 25px 30px}
+.number{font-size:9px;color:var(--gold);letter-spacing:3px;margin-bottom:13px}
+.content h3{font:500 29px 'Cormorant Garamond',serif;margin-bottom:12px}
+.content p{color:var(--muted);font-size:10px;line-height:2;min-height:62px}
+.link{display:inline-block;margin-top:20px;color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+
+.feature{
+  margin:0 7% 100px;min-height:330px;display:flex;
+  align-items:center;justify-content:center;text-align:center;padding:50px 25px;
+  background:linear-gradient(#101820a8,#101820e8),
+  url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85") center/cover;
+  border:1px solid #b69a6540
+}
+.feature h2{font:400 clamp(35px,6vw,65px) 'Cormorant Garamond',serif}
+.feature p{margin-top:15px;color:#d4cec2;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+
+footer{text-align:center;padding:45px 20px;border-top:1px solid #b69a6540}
+footer h3{color:var(--gold);font:500 27px 'Cormorant Garamond',serif;letter-spacing:3px}
+footer p{color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:12px}
+.back{display:inline-block;margin-top:22px;color:var(--gold);font-size:9px;letter-spacing:2px}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ nav{min-height:75px}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:75px;left:0;width:100%;background:#101820;flex-direction:column;padding:25px;gap:25px}
+ .nav-links.open{display:flex}
+ .hero{min-height:370px}
+ .hero h1{letter-spacing:3px}
+ .collection-section{padding:15px 18px 70px}
+ .grid{grid-template-columns:1fr}
+ .image-wrap{height:245px}
+ .feature{margin:0 18px 70px}
+}
+</style>
 </head>
+
 <body>
 
-<header class="navbar">
-    <a href="index.html" class="brand">JC<span>.</span></a>
-    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
-    <nav class="nav-links">
-        <a href="index.html">Inicio</a>
-        <a href="collection.html" class="active">Colección</a>
-        <a href="legends.html">Leyendas</a>
-        <a href="circuits.html">Circuitos</a>
-        <a href="gift.html">Un regalo</a>
-    </nav>
-    <span class="nav-edition">PRIVATE EDITION · 002</span>
+<nav>
+  <a href="index.html" class="brand">
+    JC MOTOR CLUB
+    <small>PRIVATE AUTOMOTIVE COLLECTION</small>
+  </a>
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="collection.html" class="active">Collection</a>
+    <a href="legends.html">Legends</a>
+    <a href="circuits.html">Circuits</a>
+    <a href="gift.html">The Gift</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">The Juan Carlos Collection</div>
+  <h1>COLLECTION</h1>
+  <div class="gold-line"></div>
+  <p>A curated celebration of speed, engineering, heritage and the timeless elegance of motorsport.</p>
 </header>
 
-<main>
-    <section class="page-hero collection-hero">
-        <div class="hero-overlay"></div>
-        <div class="page-hero-content reveal">
-            <span class="eyebrow">THE ART OF SPEED</span>
-            <h1>The <em>Collection.</em></h1>
-            <p>Ingeniería, diseño y pasión por el automovilismo.</p>
-        </div>
-    </section>
+<section class="intro">
+  <div class="eyebrow">Beyond The Ordinary</div>
+  <h2>An Appreciation of Excellence</h2>
+  <p>A collection dedicated to Formula 1 and automotive culture. Discover the machines, engineering, circuits and stories that have shaped racing history.</p>
+  <div class="gold-line"></div>
+</section>
 
-    <section class="section-padding">
-        <div class="section-label">01 / THE ESSENCE</div>
-        <div class="intro-grid reveal">
-            <div>
-                <p class="small-heading">BEYOND THE FINISH LINE</p>
-                <h2>La perfección<br>en <em>movimiento.</em></h2>
-            </div>
-            <div class="intro-copy">
-                <p>
-                    La Fórmula 1 representa uno de los mayores desafíos de la
-                    ingeniería. Cada componente, cada decisión y cada estrategia
-                    tienen un propósito.
-                </p>
-                <p>
-                    No se trata únicamente de llegar primero. Se trata de cómo
-                    se construye el camino hacia la victoria.
-                </p>
-            </div>
-        </div>
-    </section>
+<main class="collection-section">
+<div class="grid">
 
-    <section class="section-padding dark-section">
-        <div class="section-label">02 / THE MACHINES</div>
-        <h2 class="section-title reveal">Engineering <em>excellence.</em></h2>
+  <article class="card">
+    <div class="image-wrap">
+      <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1100&q=85"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=85'"
+      alt="Legendary sports car">
+    </div>
+    <div class="content">
+      <div class="number">01 / AUTOMOTIVE HERITAGE</div>
+      <h3>Legendary Cars</h3>
+      <p>Iconic racing machines, legendary designs and the cars that transformed automotive history.</p>
+      <a href="legends.html" class="link">Explore the legends →</a>
+    </div>
+  </article>
 
-        <div class="collection-grid">
-            <article class="collection-item reveal">
-                <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=85" alt="Automóvil deportivo">
-                <div class="collection-text">
-                    <span>01 — DESIGN</span>
-                    <h3>Aerodynamics</h3>
-                    <p>
-                        El diseño aerodinámico permite que un monoplaza
-                        aproveche el aire para mejorar su rendimiento.
-                    </p>
-                </div>
-            </article>
+  <article class="card">
+    <div class="image-wrap">
+      <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1100&q=85"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1100&q=85'"
+      alt="Motorsport racing action">
+    </div>
+    <div class="content">
+      <div class="number">02 / THE PADDOCK</div>
+      <h3>Racing Culture</h3>
+      <p>The atmosphere of racing, competition, teams and traditions behind every Grand Prix.</p>
+      <a href="legends.html" class="link">Discover the culture →</a>
+    </div>
+  </article>
 
-            <article class="collection-item reveal">
-                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85" alt="Motor y mecánica">
-                <div class="collection-text">
-                    <span>02 — ENGINEERING</span>
-                    <h3>Precision</h3>
-                    <p>
-                        Cada detalle mecánico forma parte de una máquina
-                        diseñada para competir al máximo nivel.
-                    </p>
-                </div>
-            </article>
+  <article class="card">
+    <div class="image-wrap">
+      <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1100&q=85"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1100&q=85'"
+      alt="Automotive engineering and design">
+    </div>
+    <div class="content">
+      <div class="number">03 / PRECISION</div>
+      <h3>Engineering Excellence</h3>
+      <p>Design, technology, aerodynamics and the precision behind extraordinary machines.</p>
+      <a href="circuits.html" class="link">Explore performance →</a>
+    </div>
+  </article>
 
-            <article class="collection-item reveal">
-                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=85" alt="Automóvil clásico">
-                <div class="collection-text">
-                    <span>03 — HERITAGE</span>
-                    <h3>Classic Spirit</h3>
-                    <p>
-                        El automovilismo conserva una historia llena de
-                        diseños inolvidables y momentos legendarios.
-                    </p>
-                </div>
-            </article>
-        </div>
-    </section>
+  <article class="card">
+    <div class="image-wrap">
+      <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1100&q=85"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85'"
+      alt="Sports car on a road">
+    </div>
+    <div class="content">
+      <div class="number">04 / WORLD CIRCUITS</div>
+      <h3>Iconic Circuits</h3>
+      <p>From Monaco to the legendary corners of Spa, discover the world's celebrated racing venues.</p>
+      <a href="circuits.html" class="link">Explore the circuits →</a>
+    </div>
+  </article>
 
-    <section class="quote-section reveal">
-        <span class="quote-mark">“</span>
-        <h2>Every detail<br>has a <em>purpose.</em></h2>
-        <span class="quote-author">THE ART OF ENGINEERING</span>
-    </section>
+  <article class="card">
+    <div class="image-wrap">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1100&q=85'"
+      alt="Luxury sports automobile">
+    </div>
+    <div class="content">
+      <div class="number">05 / REFINED STYLE</div>
+      <h3>Luxury & Motorsport</h3>
+      <p>Where performance meets refinement: timeless automotive design, elegance and motoring.</p>
+      <a href="index.html" class="link">Discover the collection →</a>
+    </div>
+  </article>
 
-    <section class="section-padding">
-        <div class="section-label">03 / THE EXPERIENCE</div>
-        <h2 class="section-title reveal">The world behind <em>the race.</em></h2>
+  <article class="card">
+    <div class="image-wrap">
+      <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1100&q=85"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1100&q=85'"
+      alt="Automotive event and car culture">
+    </div>
+    <div class="content">
+      <div class="number">06 / THE EXPERIENCE</div>
+      <h3>Beyond the Track</h3>
+      <p>The emotion, atmosphere and passion that make motorsport more than just competition.</p>
+      <a href="gift.html" class="link">Discover more →</a>
+    </div>
+  </article>
 
-        <div class="experience-grid">
-            <div class="experience-box reveal">
-                <span>01</span>
-                <h3>Strategy</h3>
-                <p>La inteligencia y la planificación detrás de cada carrera.</p>
-            </div>
-            <div class="experience-box reveal">
-                <span>02</span>
-                <h3>Technology</h3>
-                <p>Innovación constante para superar los límites.</p>
-            </div>
-            <div class="experience-box reveal">
-                <span>03</span>
-                <h3>Competition</h3>
-                <p>El desafío de competir contra los mejores del mundo.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="final-banner">
-        <div>
-            <span class="eyebrow">NEXT CHAPTER</span>
-            <h2>The <em>Legends.</em></h2>
-            <p>Conoce a quienes dejaron su huella.</p>
-        </div>
-        <a href="legends.html" class="gold-button">DISCOVER ↗</a>
-    </section>
+</div>
 </main>
 
-<footer class="footer">
-    <a href="index.html" class="footer-brand">JC<span>.</span></a>
-    <p>THE JC MOTOR CLUB · PRIVATE EDITION</p>
-    <a href="index.html">BACK TO HOME ↑</a>
+<section class="feature">
+  <div>
+    <div class="eyebrow">The JC Motor Club</div>
+    <h2>Driven by Passion.<br>Defined by Legacy.</h2>
+    <p>An appreciation for the extraordinary</p>
+    <div class="gold-line"></div>
+  </div>
+</section>
+
+<footer>
+  <h3>THE JC MOTOR CLUB</h3>
+  <p>THE JUAN CARLOS COLLECTION · EST. 2026</p>
+  <a href="index.html" class="back">← BACK TO HOME</a>
 </footer>
 
-<script src="script.js"></script>
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+  menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
+});
+</script>
+
 </body>
 </html>

@@ -4,153 +4,750 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Una edición privada dedicada a Juan Carlos y su pasión por la Fórmula 1.">
-    <title>JC Motor Club | Private Edition</title>
+    <meta name="theme-color" content="#101820">
+    <title>THE JC MOTOR CLUB | Private Motorsport Collection</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #101820;
+            --wine: #651e2b;
+            --gold: #b69a65;
+            --cream: #f2eee5;
+            --muted: #aaa397;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--navy);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 7%;
+            border-bottom: 1px solid rgba(255,255,255,.2);
+        }
+
+        .logo {
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            letter-spacing: 4px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 10px;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .menu-button {
+            display: none;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 130px 20px 80px;
+            color: white;
+
+            background:
+                linear-gradient(rgba(8,14,20,.48), rgba(8,14,20,.78)),
+                url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=2200&q=90");
+
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content {
+            max-width: 950px;
+            animation: appear 1.4s ease;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 6px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 115px);
+            font-weight: 500;
+            line-height: .95;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 570px;
+            margin: 30px auto;
+            color: #dedbd5;
+            font-size: 12px;
+            line-height: 2.2;
+            letter-spacing: 1px;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 1px;
+            background: var(--gold);
+            margin: 30px auto;
+        }
+
+        .main-button {
+            display: inline-block;
+            padding: 17px 35px;
+            border: 1px solid var(--gold);
+            color: white;
+            font-size: 10px;
+            letter-spacing: 3px;
+            transition: .4s;
+        }
+
+        .main-button:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .scroll-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ddd;
+            font-size: 9px;
+            letter-spacing: 4px;
+        }
+
+        /* INTRODUCTION */
+
+        .introduction {
+            padding: 110px 8%;
+            text-align: center;
+            background: var(--cream);
+        }
+
+        .section-label {
+            color: var(--wine);
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .introduction h2,
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 62px);
+            font-weight: 500;
+        }
+
+        .introduction h2 span {
+            color: var(--wine);
+            font-style: italic;
+        }
+
+        .intro-text {
+            max-width: 700px;
+            margin: 25px auto 0;
+            color: #68645c;
+            font-size: 12px;
+            line-height: 2.2;
+        }
+
+        /* COLLECTION */
+
+        .collections {
+            padding: 100px 7%;
+            background: #e8e2d7;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .collection-card {
+            position: relative;
+            height: 390px;
+            overflow: hidden;
+            background: var(--navy);
+            color: white;
+        }
+
+        .collection-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .78;
+            transition: transform .8s, opacity .5s;
+        }
+
+        .collection-card:hover img {
+            transform: scale(1.08);
+            opacity: .55;
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,.85));
+        }
+
+        .card-number {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .card-overlay h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 500;
+        }
+
+        .card-overlay p {
+            font-size: 10px;
+            line-height: 1.8;
+            color: #ddd;
+            margin-top: 8px;
+        }
+
+        /* FEATURE */
+
+        .feature {
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--navy);
+            color: white;
+        }
+
+        .feature-image {
+            min-height: 450px;
+            background:
+                linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.1)),
+                url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85");
+            background-position: center;
+            background-size: cover;
+        }
+
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 70px 12%;
+        }
+
+        .feature-content .section-label {
+            color: var(--gold);
+        }
+
+        .feature-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 5vw, 65px);
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .feature-content p {
+            color: #c4c1bb;
+            font-size: 11px;
+            line-height: 2.2;
+            margin: 25px 0 35px;
+        }
+
+        .feature-content .main-button {
+            align-self: flex-start;
+        }
+
+        /* QUOTE */
+
+        .quote-section {
+            padding: 110px 10%;
+            text-align: center;
+            background: var(--cream);
+        }
+
+        .quote-mark {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 80px;
+            line-height: .7;
+        }
+
+        .quote-section blockquote {
+            max-width: 800px;
+            margin: 25px auto;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(27px, 4vw, 43px);
+            font-style: italic;
+        }
+
+        .quote-author {
+            color: var(--wine);
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        /* GIFT */
+
+        .gift-section {
+            padding: 90px 20px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(18,20,25,.8), rgba(18,20,25,.9)),
+                url("https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=85");
+            background-position: center;
+            background-size: cover;
+        }
+
+        .gift-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 6vw, 65px);
+            font-weight: 500;
+        }
+
+        .gift-section p {
+            margin: 20px auto 30px;
+            color: #ddd;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 45px 7%;
+            background: #0a1016;
+            color: white;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            letter-spacing: 5px;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        footer p {
+            margin-top: 15px;
+            color: #999;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .footer-links a {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #c9c3b8;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-image {
+                min-height: 350px;
+            }
+
+            .feature-content {
+                padding: 65px 9%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 22px 6%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                background: #101820;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 18px;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-card {
+                height: 350px;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .introduction,
+            .collections {
+                padding: 75px 7%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header class="navbar">
-    <a href="index.html" class="brand">JC<span>.</span></a>
+    <!-- NAVEGACIÓN -->
 
-    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+    <nav class="navbar">
+        <a href="index.html" class="logo">JC <span>◆</span> MOTOR CLUB</a>
 
-    <nav class="nav-links">
-        <a href="index.html" class="active">Inicio</a>
-        <a href="collection.html">Colección</a>
-        <a href="legends.html">Leyendas</a>
-        <a href="circuits.html">Circuitos</a>
-        <a href="gift.html">Un regalo</a>
+        <button class="menu-button" id="menuButton" aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="collection.html">COLLECTION</a></li>
+            <li><a href="legends.html">LEGENDS</a></li>
+            <li><a href="circuits.html">CIRCUITS</a></li>
+            <li><a href="gift.html">YOUR GIFT</a></li>
+        </ul>
     </nav>
 
-    <span class="nav-edition">PRIVATE EDITION · 001</span>
-</header>
+    <!-- PORTADA PRINCIPAL -->
 
-<main>
-    <section class="hero home-hero">
-        <div class="hero-image"></div>
-        <div class="hero-overlay"></div>
+    <header class="hero">
+        <div class="hero-content">
 
-        <div class="hero-content reveal">
-            <span class="eyebrow">THE ART OF MOTORSPORT</span>
+            <div class="eyebrow">EST. 2026 · PRIVATE MOTORSPORT CLUB</div>
+
+            <h1>
+                THE JUAN CARLOS
+                <br>
+                <span>Collection</span>
+            </h1>
+
             <div class="gold-line"></div>
 
-            <p class="hero-small">A PRIVATE COLLECTION FOR</p>
-            <h1>Juan <em>Carlos.</em></h1>
-
             <p class="hero-description">
-                Una pasión que va más allá de la velocidad.
-                Una historia escrita entre motores, leyendas y circuitos.
+                A private world dedicated to speed, precision,
+                engineering and the timeless elegance of motorsport.
+                An exclusive collection created for a true Formula 1 enthusiast.
             </p>
 
-            <a href="collection.html" class="gold-button">
-                EXPLORE THE COLLECTION <span>↗</span>
+            <a href="collection.html" class="main-button">
+                EXPLORE THE COLLECTION
             </a>
 
-            <p class="hero-footnote">EST. WITH PASSION · FORMULA ONE</p>
         </div>
 
-        <div class="hero-number">01 — 05</div>
+        <div class="scroll-text">SCROLL TO DISCOVER ↓</div>
+    </header>
+
+    <!-- INTRODUCCIÓN -->
+
+    <section class="introduction">
+
+        <div class="section-label">WELCOME TO THE CLUB</div>
+
+        <h2>
+            More than a passion.
+            <span>A legacy.</span>
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <p class="intro-text">
+            THE JC MOTOR CLUB is a tribute to the world of Formula 1.
+            A place where legendary drivers, extraordinary machines,
+            iconic circuits and unforgettable moments come together.
+            Created to celebrate the passion for motorsport and the
+            art of racing.
+        </p>
+
     </section>
 
-    <section class="intro-section section-padding reveal">
-        <div class="section-label">01 / THE PHILOSOPHY</div>
+    <!-- COLECCIONES -->
 
-        <div class="intro-grid">
-            <div>
-                <p class="small-heading">MORE THAN A SPORT</p>
-                <h2>La elegancia está<br>en cada <em>detalle.</em></h2>
-            </div>
+    <section class="collections">
 
-            <div class="intro-copy">
-                <p>
-                    La Fórmula 1 no es solamente una competencia de velocidad.
-                    Es ingeniería, estrategia, historia, precisión y pasión.
-                </p>
-                <p>
-                    Cada circuito tiene una historia. Cada piloto deja una huella.
-                    Cada temporada escribe un nuevo capítulo.
-                </p>
-                <a href="legends.html" class="text-link">DISCOVER THE LEGENDS ↗</a>
-            </div>
+        <div class="section-header">
+            <div class="section-label">THE PRIVATE ARCHIVE</div>
+            <h2 class="section-heading">Explore Our World</h2>
+            <div class="gold-line"></div>
         </div>
-    </section>
 
-    <section class="feature-section">
-        <div class="feature-image reveal"></div>
-        <div class="feature-content reveal">
-            <span class="eyebrow">THE WORLD OF FORMULA ONE</span>
-            <h2>Una pasión<br>sin <em>límites.</em></h2>
-            <p>
-                Desde los monoplazas clásicos hasta la tecnología moderna,
-                descubre un universo donde cada milésima de segundo importa.
-            </p>
-            <a href="collection.html" class="outline-button">VIEW COLLECTION</a>
-        </div>
-    </section>
+        <div class="collection-grid">
 
-    <section class="quote-section reveal">
-        <span class="quote-mark">“</span>
-        <h2>Speed is not everything.<br><em>Passion is.</em></h2>
-        <span class="quote-author">THE JC MOTOR CLUB</span>
-    </section>
-
-    <section class="home-cards section-padding">
-        <div class="section-label">02 / INSIDE THE CLUB</div>
-        <h2 class="section-title reveal">Explore the <em>universe.</em></h2>
-
-        <div class="card-grid">
-            <a href="collection.html" class="editorial-card reveal">
-                <div class="card-image card-one"></div>
-                <div class="card-info">
-                    <span>01 — COLLECTION</span>
-                    <h3>The Art of F1</h3>
-                    <p>La ingeniería detrás de la velocidad.</p>
-                    <b>EXPLORE ↗</b>
+            <a href="collection.html" class="collection-card">
+                <img
+                    src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=85"
+                    alt="Automóvil deportivo de lujo"
+                    loading="lazy"
+                >
+                <div class="card-overlay">
+                    <div class="card-number">01 — AUTOMOTIVE</div>
+                    <h3>Legendary Cars</h3>
+                    <p>Machines that define performance and elegance.</p>
                 </div>
             </a>
 
-            <a href="legends.html" class="editorial-card reveal">
-                <div class="card-image card-two"></div>
-                <div class="card-info">
-                    <span>02 — HISTORY</span>
-                    <h3>The Legends</h3>
-                    <p>Los nombres que hicieron historia.</p>
-                    <b>DISCOVER ↗</b>
+            <a href="legends.html" class="collection-card">
+                <img
+                    src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1000&q=85"
+                    alt="Automovilismo y competición"
+                    loading="lazy"
+                >
+                <div class="card-overlay">
+                    <div class="card-number">02 — HISTORY</div>
+                    <h3>Racing Legends</h3>
+                    <p>The drivers who changed the history of racing.</p>
                 </div>
             </a>
 
-            <a href="circuits.html" class="editorial-card reveal">
-                <div class="card-image card-three"></div>
-                <div class="card-info">
-                    <span>03 — DESTINATIONS</span>
+            <a href="circuits.html" class="collection-card">
+                <img
+                    src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Automóvil en carretera"
+                    loading="lazy"
+                >
+                <div class="card-overlay">
+                    <div class="card-number">03 — DESTINATIONS</div>
                     <h3>Iconic Circuits</h3>
-                    <p>Los escenarios más emblemáticos.</p>
-                    <b>EXPLORE ↗</b>
+                    <p>The legendary tracks where history is written.</p>
                 </div>
             </a>
+
         </div>
+
     </section>
 
-    <section class="final-banner reveal">
-        <div>
-            <span class="eyebrow">A SPECIAL EDITION</span>
-            <h2>Made for <em>Juan Carlos.</em></h2>
-            <p>Porque algunas pasiones merecen su propio espacio.</p>
+    <!-- SECCIÓN DESTACADA -->
+
+    <section class="feature">
+
+        <div class="feature-image" role="img" aria-label="Automóvil deportivo clásico"></div>
+
+        <div class="feature-content">
+
+            <div class="section-label">THE ART OF PERFORMANCE</div>
+
+            <h2>
+                Precision.
+                <br>
+                Passion.
+                <br>
+                Perfection.
+            </h2>
+
+            <p>
+                Motorsport is not simply about speed. It is about
+                innovation, discipline, courage and the pursuit
+                of excellence. Every detail tells a story.
+            </p>
+
+            <a href="legends.html" class="main-button">
+                DISCOVER THE LEGENDS
+            </a>
+
         </div>
-        <a href="gift.html" class="gold-button">OPEN YOUR GIFT ↗</a>
+
     </section>
-</main>
 
-<footer class="footer">
-    <a href="index.html" class="footer-brand">JC<span>.</span></a>
-    <p>THE JC MOTOR CLUB · PRIVATE EDITION</p>
-    <a href="index.html">BACK TO TOP ↑</a>
-</footer>
+    <!-- FRASE -->
 
-<script src="script.js"></script>
+    <section class="quote-section">
+
+        <div class="quote-mark">“</div>
+
+        <blockquote>
+            The passion for racing is not measured in speed,
+            but in the emotions that remain forever.
+        </blockquote>
+
+        <div class="quote-author">THE JC MOTOR CLUB</div>
+
+    </section>
+
+    <!-- REGALO -->
+
+    <section class="gift-section">
+
+        <div class="section-label">A SPECIAL EXPERIENCE</div>
+
+        <h2>A Collection Made for You.</h2>
+
+        <p>
+            Every passion deserves a place of its own.
+            <br>
+            This one was created especially for you.
+        </p>
+
+        <a href="gift.html" class="main-button">
+            OPEN YOUR GIFT
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">THE JC <span>◆</span> MOTOR CLUB</div>
+
+        <div class="footer-links">
+            <a href="index.html">HOME</a>
+            <a href="collection.html">COLLECTION</a>
+            <a href="legends.html">LEGENDS</a>
+            <a href="circuits.html">CIRCUITS</a>
+            <a href="gift.html">YOUR GIFT</a>
+        </div>
+
+        <p>PRIVATE MOTORSPORT COLLECTION · CREATED FOR JUAN CARLOS</p>
+        <p>© 2026 THE JC MOTOR CLUB. ALL RIGHTS RESERVED.</p>
+
+    </footer>
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const navLinks = document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+
+            menuButton.textContent =
+                navLinks.classList.contains("active") ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuButton.textContent = "☰";
+            });
+        });
+    </script>
+
 </body>
 </html>

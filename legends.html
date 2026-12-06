@@ -4,138 +4,1217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Legends | JC Motor Club</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+
+    <title>Racing Legends | THE JC MOTOR CLUB</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101b29;
+            --navy-light: #1b2a3a;
+            --wine: #702638;
+            --gold: #b89a62;
+            --cream: #f0ebdf;
+            --cream-dark: #e3dac9;
+            --ink: #25251f;
+            --muted: #777267;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 82px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--navy);
+            position: relative;
+            z-index: 100;
+            border-bottom: 1px solid rgba(184,154,98,.4);
+        }
+
+        .logo {
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 35px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e6dfd1;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            color: var(--cream);
+            font-size: 26px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 76vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 25px;
+            color: white;
+            background:
+                linear-gradient(rgba(8,14,22,.60), rgba(8,14,22,.82)),
+                url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=2000&q=85")
+                center 55% / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(65px, 10vw, 125px);
+            line-height: .9;
+            font-weight: 500;
+            margin: 28px 0;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: auto;
+            font-size: 11px;
+            line-height: 2.2;
+            letter-spacing: 2px;
+            color: #e4ded2;
+        }
+
+        .hero-line {
+            width: 75px;
+            height: 1px;
+            background: var(--gold);
+            margin: 35px auto 0;
+        }
+
+        /* INTRO */
+
+        .intro {
+            padding: 100px 25px 65px;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 10px;
+            color: #967b4c;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 6vw, 65px);
+            font-weight: 500;
+            margin: 18px 0;
+        }
+
+        .intro p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 11px;
+            line-height: 2.2;
+            color: var(--muted);
+        }
+
+        /* LEGENDS */
+
+        .legends-container {
+            max-width: 1350px;
+            margin: auto;
+            padding: 20px 6% 110px;
+        }
+
+        .legend-card {
+            background: #fffdf8;
+            margin-bottom: 75px;
+            border: 1px solid #d9d0c0;
+            box-shadow: 0 12px 35px rgba(28,25,19,.07);
+            overflow: hidden;
+        }
+
+        .legend-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 35px;
+            border-bottom: 1px solid var(--cream-dark);
+        }
+
+        .legend-index {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .legend-period {
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .legend-main {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            min-height: 420px;
+        }
+
+        .legend-photo {
+            position: relative;
+            min-height: 420px;
+            background: #17202b;
+            overflow: hidden;
+        }
+
+        .legend-photo img {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .8s ease;
+        }
+
+        .legend-card:hover .legend-photo img {
+            transform: scale(1.035);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 35px 25px 20px;
+            color: white;
+            font-size: 9px;
+            letter-spacing: 2px;
+            background: linear-gradient(transparent, rgba(0,0,0,.75));
+        }
+
+        .legend-details {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .legend-details .small-title {
+            color: #9b8150;
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .legend-details h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(43px, 5vw, 68px);
+            line-height: .95;
+            font-weight: 500;
+            margin: 20px 0;
+        }
+
+        .legend-country {
+            color: var(--wine);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .gold-divider {
+            width: 55px;
+            height: 1px;
+            background: var(--gold);
+            margin: 27px 0;
+        }
+
+        .legend-description {
+            color: #68645b;
+            font-size: 11px;
+            line-height: 2.2;
+        }
+
+        .legend-stat {
+            display: flex;
+            gap: 35px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--cream-dark);
+        }
+
+        .stat strong {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 35px;
+            font-weight: 500;
+            color: var(--wine);
+        }
+
+        .stat span {
+            display: block;
+            font-size: 8px;
+            color: var(--muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* EXTRA GALLERY */
+
+        .gallery-heading {
+            padding: 30px 35px 15px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 500;
+        }
+
+        .legend-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 15px 35px 35px;
+        }
+
+        .gallery-image {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+            background: #d8d1c5;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .gallery-image:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-status {
+            padding: 0 35px 25px;
+            font-size: 9px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        /* QUOTE */
+
+        .quote {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 110px 25px;
+            text-align: center;
+        }
+
+        .quote h2 {
+            max-width: 900px;
+            margin: auto;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(35px, 6vw, 65px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .quote p {
+            margin-top: 30px;
+            color: var(--gold);
+            font-size: 9px;
+            letter-spacing: 5px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 55px 20px;
+            text-align: center;
+            background: #0a121d;
+            color: #bcb5a7;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 35px;
+            color: var(--cream);
+            letter-spacing: 3px;
+        }
+
+        .footer p {
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-top: 12px;
+            color: var(--gold);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 14px 28px;
+            border: 1px solid var(--gold);
+            color: var(--cream);
+            font-size: 9px;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* IMAGE LOADING */
+
+        .image-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            min-height: 420px;
+            padding: 25px;
+            color: #e8dfce;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .gallery-image .image-loading {
+            min-height: 180px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 8px;
+            }
+
+            .legend-main {
+                grid-template-columns: 1fr;
+            }
+
+            .legend-photo,
+            .legend-photo img {
+                min-height: 380px;
+            }
+
+            .legend-details {
+                padding: 40px 35px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                height: 70px;
+                padding: 0 6%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+                padding: 30px;
+                background: var(--navy);
+                border-top: 1px solid rgba(184,154,98,.3);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 65vh;
+            }
+
+            .intro {
+                padding-top: 70px;
+            }
+
+            .legends-container {
+                padding: 10px 15px 70px;
+            }
+
+            .legend-heading {
+                padding: 20px;
+            }
+
+            .legend-photo,
+            .legend-photo img {
+                min-height: 280px;
+            }
+
+            .legend-details {
+                padding: 35px 25px;
+            }
+
+            .legend-details h2 {
+                font-size: 49px;
+            }
+
+            .legend-stat {
+                gap: 25px;
+            }
+
+            .gallery-heading {
+                padding: 25px 20px 10px;
+            }
+
+            .legend-gallery {
+                padding: 10px 20px 25px;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-image {
+                height: 135px;
+            }
+
+            .gallery-status {
+                padding: 0 20px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header class="navbar">
-    <a href="index.html" class="brand">JC<span>.</span></a>
-    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
-    <nav class="nav-links">
-        <a href="index.html">Inicio</a>
-        <a href="collection.html">Colección</a>
-        <a href="legends.html" class="active">Leyendas</a>
-        <a href="circuits.html">Circuitos</a>
-        <a href="gift.html">Un regalo</a>
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">JC<span>.</span></a>
+
+        <div class="menu-toggle" id="menuToggle">☰</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="collection.html">Colección</a></li>
+            <li><a href="legends.html" class="active">Leyendas</a></li>
+            <li><a href="circuits.html">Circuitos</a></li>
+            <li><a href="gift.html">Un regalo</a></li>
+        </ul>
+
     </nav>
-    <span class="nav-edition">PRIVATE EDITION · 003</span>
-</header>
 
-<main>
-    <section class="page-hero legends-hero">
-        <div class="hero-overlay"></div>
-        <div class="page-hero-content reveal">
-            <span class="eyebrow">THE GREATS OF MOTORSPORT</span>
-            <h1>The <em>Legends.</em></h1>
-            <p>Algunos compiten. Otros se convierten en historia.</p>
-        </div>
-    </section>
+    <!-- HERO -->
 
-    <section class="section-padding">
-        <div class="section-label">01 / HALL OF FAME</div>
-        <h2 class="section-title reveal">Names that made <em>history.</em></h2>
+    <header class="hero">
 
-        <div class="legend-list">
+        <div class="hero-content">
 
-            <article class="legend-card reveal">
-                <div class="legend-number">01</div>
-                <div class="legend-image senna"></div>
-                <div class="legend-content">
-                    <span>BRAZIL · 1960–1994</span>
-                    <h2>Ayrton <em>Senna.</em></h2>
-                    <p>
-                        Una de las figuras más admiradas de la historia de la
-                        Fórmula 1. Su velocidad, talento bajo la lluvia y
-                        determinación lo convirtieron en una leyenda.
-                    </p>
-                    <div class="legend-stat">
-                        <div><strong>3</strong><small>WORLD TITLES</small></div>
-                        <div><strong>41</strong><small>VICTORIES</small></div>
-                    </div>
-                </div>
-            </article>
+            <span class="eyebrow">The history of motorsport</span>
 
-            <article class="legend-card reverse reveal">
-                <div class="legend-number">02</div>
-                <div class="legend-image schumacher"></div>
-                <div class="legend-content">
-                    <span>GERMANY · 1969</span>
-                    <h2>Michael <em>Schumacher.</em></h2>
-                    <p>
-                        Un referente de disciplina, preparación y dominio.
-                        Su etapa con Ferrari marcó una era inolvidable
-                        para la categoría.
-                    </p>
-                    <div class="legend-stat">
-                        <div><strong>7</strong><small>WORLD TITLES</small></div>
-                        <div><strong>91</strong><small>VICTORIES</small></div>
-                    </div>
-                </div>
-            </article>
+            <h1>Racing Legends</h1>
 
-            <article class="legend-card reveal">
-                <div class="legend-number">03</div>
-                <div class="legend-image hamilton"></div>
-                <div class="legend-content">
-                    <span>UNITED KINGDOM · 1985</span>
-                    <h2>Lewis <em>Hamilton.</em></h2>
-                    <p>
-                        Un piloto que transformó la historia moderna de
-                        la Fórmula 1, destacando por su consistencia,
-                        velocidad y trayectoria.
-                    </p>
-                    <div class="legend-stat">
-                        <div><strong>7</strong><small>WORLD TITLES</small></div>
-                        <div><strong>105</strong><small>VICTORIES</small></div>
-                    </div>
-                </div>
-            </article>
+            <p>
+                FOUR ICONS. DIFFERENT ERAS. ONE PASSION.
+                THE MEN WHO TURNED SPEED INTO HISTORY.
+            </p>
 
-            <article class="legend-card reverse reveal">
-                <div class="legend-number">04</div>
-                <div class="legend-image verstappen"></div>
-                <div class="legend-content">
-                    <span>NETHERLANDS · 1997</span>
-                    <h2>Max <em>Verstappen.</em></h2>
-                    <p>
-                        Una de las grandes figuras de la era actual.
-                        Su estilo agresivo, confianza y velocidad
-                        lo han convertido en un competidor destacado.
-                    </p>
-                    <div class="legend-stat">
-                        <div><strong>4</strong><small>TITLES THROUGH 2024</small></div>
-                        <div><strong>—</strong><small>THE NEXT CHAPTER</small></div>
-                    </div>
-                </div>
-            </article>
+            <div class="hero-line"></div>
 
         </div>
+
+    </header>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <span class="section-label">Beyond the finish line</span>
+
+        <h2>Immortals of the Track</h2>
+
+        <p>
+            Some drivers compete for victories. Others become part of history.
+            This collection celebrates four extraordinary figures who
+            changed the world of Formula 1 forever.
+        </p>
+
     </section>
 
-    <section class="quote-section reveal">
-        <span class="quote-mark">“</span>
-        <h2>Greatness is<br>never <em>forgotten.</em></h2>
-        <span class="quote-author">LEGENDS NEVER DIE</span>
+    <!-- LEGENDS -->
+
+    <main class="legends-container">
+
+        <!-- AYRTON SENNA -->
+
+        <article class="legend-card" id="senna">
+
+            <div class="legend-heading">
+                <span class="legend-index">01 / THE MASTER</span>
+                <span class="legend-period">1984 — 1994</span>
+            </div>
+
+            <div class="legend-main">
+
+                <div class="legend-photo" id="sennaMain">
+                    <div class="image-loading">LOADING AYRTON SENNA...</div>
+                </div>
+
+                <div class="legend-details">
+
+                    <span class="small-title">The rain master</span>
+
+                    <h2>Ayrton<br>Senna</h2>
+
+                    <span class="legend-country">Brazil · McLaren</span>
+
+                    <div class="gold-divider"></div>
+
+                    <p class="legend-description">
+                        Ayrton Senna was more than a racing driver.
+                        His incredible qualifying speed, determination
+                        and extraordinary performances in the rain
+                        made him one of the most admired figures
+                        in Formula 1 history.
+                    </p>
+
+                    <div class="legend-stat">
+
+                        <div class="stat">
+                            <strong>3</strong>
+                            <span>World titles</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>41</strong>
+                            <span>Grand Prix wins</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>65</strong>
+                            <span>Pole positions</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h3 class="gallery-heading">The Senna Legacy</h3>
+
+            <div class="legend-gallery" id="sennaGallery"></div>
+
+            <p class="gallery-status" id="sennaStatus">
+                Photographic archive · Ayrton Senna
+            </p>
+
+        </article>
+
+        <!-- MICHAEL SCHUMACHER -->
+
+        <article class="legend-card" id="schumacher">
+
+            <div class="legend-heading">
+                <span class="legend-index">02 / THE DOMINATOR</span>
+                <span class="legend-period">1991 — 2012</span>
+            </div>
+
+            <div class="legend-main">
+
+                <div class="legend-photo" id="schumacherMain">
+                    <div class="image-loading">LOADING MICHAEL SCHUMACHER...</div>
+                </div>
+
+                <div class="legend-details">
+
+                    <span class="small-title">The Ferrari era</span>
+
+                    <h2>Michael<br>Schumacher</h2>
+
+                    <span class="legend-country">Germany · Ferrari</span>
+
+                    <div class="gold-divider"></div>
+
+                    <p class="legend-description">
+                        The man who helped create one of the greatest
+                        dynasties in motorsport. Schumacher's discipline,
+                        extraordinary consistency and legendary Ferrari
+                        years established a new standard of excellence.
+                    </p>
+
+                    <div class="legend-stat">
+
+                        <div class="stat">
+                            <strong>7</strong>
+                            <span>World titles</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>91</strong>
+                            <span>Grand Prix wins</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>68</strong>
+                            <span>Pole positions</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h3 class="gallery-heading">The Ferrari Dynasty</h3>
+
+            <div class="legend-gallery" id="schumacherGallery"></div>
+
+            <p class="gallery-status" id="schumacherStatus">
+                Photographic archive · Michael Schumacher
+            </p>
+
+        </article>
+
+        <!-- LEWIS HAMILTON -->
+
+        <article class="legend-card" id="hamilton">
+
+            <div class="legend-heading">
+                <span class="legend-index">03 / THE ICON</span>
+                <span class="legend-period">2007 — PRESENT</span>
+            </div>
+
+            <div class="legend-main">
+
+                <div class="legend-photo" id="hamiltonMain">
+                    <div class="image-loading">LOADING LEWIS HAMILTON...</div>
+                </div>
+
+                <div class="legend-details">
+
+                    <span class="small-title">The modern champion</span>
+
+                    <h2>Lewis<br>Hamilton</h2>
+
+                    <span class="legend-country">United Kingdom · Mercedes</span>
+
+                    <div class="gold-divider"></div>
+
+                    <p class="legend-description">
+                        A revolutionary figure of modern Formula 1.
+                        Hamilton combined exceptional speed, precision
+                        and consistency to reach the very top of the sport.
+                        His achievements have inspired a new generation
+                        of motorsport fans.
+                    </p>
+
+                    <div class="legend-stat">
+
+                        <div class="stat">
+                            <strong>7</strong>
+                            <span>World titles</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>100+</strong>
+                            <span>Grand Prix wins</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>100+</strong>
+                            <span>Pole positions</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h3 class="gallery-heading">The Hamilton Era</h3>
+
+            <div class="legend-gallery" id="hamiltonGallery"></div>
+
+            <p class="gallery-status" id="hamiltonStatus">
+                Photographic archive · Lewis Hamilton
+            </p>
+
+        </article>
+
+        <!-- MAX VERSTAPPEN -->
+
+        <article class="legend-card" id="verstappen">
+
+            <div class="legend-heading">
+                <span class="legend-index">04 / THE NEW GENERATION</span>
+                <span class="legend-period">2015 — PRESENT</span>
+            </div>
+
+            <div class="legend-main">
+
+                <div class="legend-photo" id="verstappenMain">
+                    <div class="image-loading">LOADING MAX VERSTAPPEN...</div>
+                </div>
+
+                <div class="legend-details">
+
+                    <span class="small-title">The flying Dutchman</span>
+
+                    <h2>Max<br>Verstappen</h2>
+
+                    <span class="legend-country">Netherlands · Red Bull Racing</span>
+
+                    <div class="gold-divider"></div>
+
+                    <p class="legend-description">
+                        Fearless, aggressive and incredibly precise.
+                        Verstappen has become one of the defining drivers
+                        of his generation, known for his race craft,
+                        relentless pace and extraordinary performances
+                        behind the wheel of Red Bull Racing machinery.
+                    </p>
+
+                    <div class="legend-stat">
+
+                        <div class="stat">
+                            <strong>4</strong>
+                            <span>World titles through 2024</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>60+</strong>
+                            <span>Grand Prix wins</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>40+</strong>
+                            <span>Pole positions</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h3 class="gallery-heading">The Red Bull Era</h3>
+
+            <div class="legend-gallery" id="verstappenGallery"></div>
+
+            <p class="gallery-status" id="verstappenStatus">
+                Photographic archive · Max Verstappen
+            </p>
+
+        </article>
+
+    </main>
+
+    <!-- QUOTE -->
+
+    <section class="quote">
+
+        <h2>
+            "Legends are not remembered for the races they entered,
+            but for the history they left behind."
+        </h2>
+
+        <p>THE JC MOTOR CLUB · EST. 2026</p>
+
     </section>
 
-    <section class="final-banner">
-        <div>
-            <span class="eyebrow">THE NEXT DESTINATION</span>
-            <h2>Iconic <em>Circuits.</em></h2>
-            <p>Los escenarios donde se escribe la historia.</p>
-        </div>
-        <a href="circuits.html" class="gold-button">EXPLORE ↗</a>
-    </section>
-</main>
+    <!-- FOOTER -->
 
-<footer class="footer">
-    <a href="index.html" class="footer-brand">JC<span>.</span></a>
-    <p>THE JC MOTOR CLUB · PRIVATE EDITION</p>
-    <a href="index.html">BACK TO HOME ↑</a>
-</footer>
+    <footer class="footer">
 
-<script src="script.js"></script>
+        <div class="footer-logo">THE JC MOTOR CLUB</div>
+
+        <p>A PRIVATE COLLECTION OF MOTORSPORT CULTURE</p>
+
+        <a href="index.html" class="back-link">
+            ← RETURN TO THE CLUB
+        </a>
+
+    </footer>
+
+    <!-- JAVASCRIPT: FOTOGRAFÍAS REALES -->
+
+    <script>
+
+        // Menú para teléfonos
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("show");
+            });
+        });
+
+
+        // Archivo de leyendas
+        // Las imágenes se consultan en Wikimedia Commons.
+        // Cada búsqueda corresponde a un piloto específico.
+
+        const legends = [
+
+            {
+                id: "senna",
+                name: "Ayrton Senna",
+                search: '"Ayrton Senna" Formula One McLaren',
+                article: "Ayrton_Senna"
+            },
+
+            {
+                id: "schumacher",
+                name: "Michael Schumacher",
+                search: '"Michael Schumacher" Ferrari Formula One',
+                article: "Michael_Schumacher"
+            },
+
+            {
+                id: "hamilton",
+                name: "Lewis Hamilton",
+                search: '"Lewis Hamilton" Formula One Mercedes',
+                article: "Lewis_Hamilton"
+            },
+
+            {
+                id: "verstappen",
+                name: "Max Verstappen",
+                search: '"Max Verstappen" Red Bull Racing Formula One',
+                article: "Max_Verstappen"
+            }
+
+        ];
+
+
+        // Obtener fotografía principal de Wikipedia
+
+        async function getWikipediaPhoto(article) {
+
+            const url =
+                "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+                encodeURIComponent(article);
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Wikipedia image unavailable");
+            }
+
+            const data = await response.json();
+
+            return (
+                data.originalimage?.source ||
+                data.thumbnail?.source ||
+                null
+            );
+
+        }
+
+
+        // Buscar fotografías adicionales en Wikimedia Commons
+
+        async function getCommonsPhotos(search, amount = 6) {
+
+            const params = new URLSearchParams({
+
+                action: "query",
+                generator: "search",
+                gsrsearch: "filetype:bitmap " + search,
+                gsrnamespace: "6",
+                gsrlimit: String(amount),
+                prop: "imageinfo",
+                iiprop: "url",
+                iiurlwidth: "1200",
+                format: "json",
+                origin: "*"
+
+            });
+
+            const url =
+                "https://commons.wikimedia.org/w/api.php?" +
+                params.toString();
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Commons images unavailable");
+            }
+
+            const data = await response.json();
+
+            const pages = Object.values(data.query?.pages || {});
+
+            return pages
+
+                .filter(page => page.imageinfo?.[0])
+
+                .map(page => ({
+                    url:
+                        page.imageinfo[0].thumburl ||
+                        page.imageinfo[0].url,
+
+                    title: page.title.replace("File:", "")
+
+                }))
+
+                .filter(photo => photo.url);
+
+        }
+
+
+        // Crear imagen de forma segura
+
+        function createImage(url, alt, className) {
+
+            const img = document.createElement("img");
+
+            img.src = url;
+            img.alt = alt;
+            img.className = className;
+            img.loading = "lazy";
+
+            img.onerror = function() {
+                this.style.display = "none";
+            };
+
+            return img;
+
+        }
+
+
+        // Cargar las imágenes de cada leyenda
+
+        async function loadLegend(legend) {
+
+            const mainContainer =
+                document.getElementById(legend.id + "Main");
+
+            const galleryContainer =
+                document.getElementById(legend.id + "Gallery");
+
+            const status =
+                document.getElementById(legend.id + "Status");
+
+
+            let mainPhoto = null;
+            let galleryPhotos = [];
+
+
+            // Primera opción: fotografía principal de Wikipedia
+
+            try {
+
+                mainPhoto = await getWikipediaPhoto(legend.article);
+
+            } catch (error) {
+
+                console.warn(
+                    "No se pudo obtener la fotografía principal de " +
+                    legend.name,
+                    error
+                );
+
+            }
+
+
+            // Segunda opción: fotografías de Wikimedia Commons
+
+            try {
+
+                galleryPhotos = await getCommonsPhotos(
+                    legend.search,
+                    8
+                );
+
+            } catch (error) {
+
+                console.warn(
+                    "No se pudo cargar la galería de " + legend.name,
+                    error
+                );
+
+            }
+
+
+            // Mostrar fotografía principal
+
+            mainContainer.innerHTML = "";
+
+            if (mainPhoto) {
+
+                const img = createImage(
+                    mainPhoto,
+                    legend.name + " - fotografía principal",
+                    "main-legend-image"
+                );
+
+                mainContainer.appendChild(img);
+
+                const caption = document.createElement("div");
+
+                caption.className = "photo-caption";
+                caption.textContent =
+                    "ARCHIVE PHOTOGRAPHY · " + legend.name.toUpperCase();
+
+                mainContainer.appendChild(caption);
+
+            } else if (galleryPhotos.length > 0) {
+
+                const img = createImage(
+                    galleryPhotos[0].url,
+                    legend.name,
+                    "main-legend-image"
+                );
+
+                mainContainer.appendChild(img);
+
+                galleryPhotos.shift();
+
+            } else {
+
+                mainContainer.innerHTML =
+                    '<div class="image-loading">NO SE PUDO CARGAR LA FOTOGRAFÍA. REVISA TU CONEXIÓN.</div>';
+
+            }
+
+
+            // Mostrar imágenes adicionales
+
+            galleryContainer.innerHTML = "";
+
+            galleryPhotos.slice(0, 3).forEach(photo => {
+
+                const wrapper = document.createElement("div");
+
+                wrapper.className = "gallery-image";
+
+                const img = createImage(
+                    photo.url,
+                    photo.title,
+                    "gallery-photo"
+                );
+
+                wrapper.appendChild(img);
+
+                galleryContainer.appendChild(wrapper);
+
+            });
+
+
+            if (galleryPhotos.length > 0) {
+
+                status.textContent =
+                    "Wikimedia Commons photographic archive · " +
+                    legend.name;
+
+            } else {
+
+                status.textContent =
+                    "Archivo fotográfico · " + legend.name +
+                    " · Las imágenes adicionales pueden variar según disponibilidad.";
+
+            }
+
+        }
+
+
+        // Iniciar la carga de las cuatro leyendas
+
+        legends.forEach(legend => {
+            loadLegend(legend);
+        });
+
+    </script>
+
 </body>
 </html>
